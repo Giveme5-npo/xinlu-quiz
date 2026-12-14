@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>心路小測驗</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121a24);--ink:light-dark(#1f3b57,#e8eef5);--sub:light-dark(#4a5568,#b8c4d2);--muted:light-dark(#6b7684,#8c9aab);--blue:#2f6fb3;--orange:#c8661e;--card:light-dark(#f4f7fb,#1b2633);--line:light-dark(#dfe6ee,#2a3746);--peach:light-dark(#f8e7d8,#3a2a1e);--pink:light-dark(#fbe3e3,#3b2226);--navy:#1f3b57}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
+main{max-width:560px;margin:0 auto;padding:20px 18px 40px;min-height:100vh;display:flex;flex-direction:column}
+h1,h2,h3{margin:0;line-height:1.15}
+p{margin:0}
+button,a{font:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.hero{background:var(--navy);color:#fff;border-radius:22px;padding:26px 22px 24px}
+.hero h1{font-size:40px;font-weight:900;margin:8px 0 10px}
+.hero p{color:#d6e1ec}
+.tag{font-size:13px;font-weight:700;color:#f2b48a}
+.dots{display:flex;gap:10px;align-items:center;margin:16px 0 0}
+.dots span{border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700}
+.pick{display:grid;gap:12px;margin-top:16px}
+.pick button{text-align:left;border:0;border-radius:18px;padding:18px 18px 16px;color:var(--ink);display:grid;gap:6px;min-height:44px}
+.pick button.love{background:var(--pink)}
+.pick button.mbti{background:light-dark(#e3edf8,#1e3550)}
+.pick small{font-size:13px;font-weight:700}
+.pick .love small{color:#b5475b}
+.pick .mbti small{color:var(--blue)}
+.pick strong{font-size:22px}
+.pick span{color:var(--sub);font-size:15px}
+.pick em{font-style:normal;font-weight:700;color:var(--orange);font-size:15px}
+.primary{display:block;width:100%;border:0;border-radius:14px;background:var(--orange);color:#fff;font-weight:700;font-size:18px;padding:15px;min-height:52px;text-align:center;text-decoration:none}
+.ghost{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:14px;padding:12px 16px;min-height:48px;font-weight:500}
+.note{font-size:13px;color:var(--muted);margin-top:12px}
+.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin:4px 0 18px}
+.bar i{display:block;height:100%;background:var(--blue);border-radius:8px;transition:width .3s}
+.qhead{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);font-weight:500}
+.scene{align-self:flex-start;font-size:13px;font-weight:700;color:var(--orange);background:var(--peach);border-radius:999px;padding:3px 12px;margin-bottom:10px}
+.q{font-size:21px;font-weight:700;line-height:1.45;margin:0 0 18px}
+.opts{display:grid;gap:10px}
+.opts button{text-align:left;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:14px 16px;min-height:56px;font-size:16px;display:flex;gap:12px;align-items:flex-start}
+.opts button b{color:var(--blue);flex:none}
+.opts button:hover{border-color:var(--blue)}
+.opts button.on{border-color:var(--blue);background:light-dark(#e3edf8,#1e3550)}
+.back{margin-top:16px;align-self:flex-start}
+.res-top{border-radius:22px;padding:24px 22px;color:#fff;background:var(--navy)}
+.res-top.love{background:#8c3448}
+.res-top h2{font-size:36px;font-weight:900;margin:6px 0 8px}
+.res-top .code{font-size:52px;font-weight:900;letter-spacing:2px;line-height:1}
+.res-top p{color:#f1e6ea}
+.res-top.mbti p{color:#d6e1ec}
+.mix{margin-top:16px;display:grid;gap:7px}
+.mix div{display:grid;grid-template-columns:6.5em minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:13px}
+.mix span{height:8px;background:rgba(255,255,255,.18);border-radius:8px;overflow:hidden}
+.mix span i{display:block;height:100%;border-radius:8px;background:#fff}
+.dims{margin-top:16px;display:grid;gap:8px}
+.dims div{display:grid;grid-template-columns:2em minmax(0,1fr) 2em;gap:8px;align-items:center;font-size:13px;color:#d6e1ec}
+.dims span{height:8px;background:rgba(255,255,255,.18);border-radius:8px;position:relative}
+.dims span i{position:absolute;top:0;bottom:0;border-radius:8px;background:#f2b48a}
+.dims b{color:#fff;text-align:center}
+.sec{margin-top:14px;background:var(--card);border-radius:18px;padding:18px}
+.sec h3{font-size:17px;margin-bottom:8px;color:var(--blue)}
+.sec p{color:var(--sub)}
+.sec.warm{background:var(--peach)}
+.sec.warm h3{color:var(--orange)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.two div{background:var(--bg);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--sub)}
+.two b{display:block;color:var(--ink);font-size:13px}
+.lines{display:grid;gap:6px}
+.lines div{font-size:15px;color:var(--sub)}
+.lines b{color:var(--ink);margin-right:6px}
+.cookie{display:flex;gap:14px;align-items:center}
+.cookie svg{flex:none}
+.cookie strong{font-size:19px;display:block;color:var(--ink)}
+.card{margin-top:14px;border-radius:18px;padding:20px;background:light-dark(#fff7f0,#2a211b);border:2px dashed var(--orange)}
+.card .to{font-size:13px;font-weight:700;color:var(--orange)}
+.card .msg{font-size:18px;font-weight:700;margin:8px 0;line-height:1.5}
+.card .from{font-size:14px;color:var(--sub)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.row>*{flex:1 1 150px}
+.thanks{margin-top:10px;font-size:14px;color:var(--blue);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 16px;min-height:44px}
+.chips button.on{border-color:var(--orange);background:var(--peach)}
+.foot{margin-top:auto;padding-top:24px;font-size:13px;color:var(--muted);text-align:center}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+/* ---------- 可愛烘焙坊風格 ---------- */
+:root{--bg:light-dark(#fff8ef,#16120e);--card:light-dark(#ffffff,#221c17);--line:light-dark(#f0dcc4,#3a3027);--cream:light-dark(#fdebd3,#2c241c);--crumb:light-dark(#e8cfae,#4a3b2c)}
+body{background-color:var(--bg);background-image:radial-gradient(var(--crumb) 1.3px,transparent 1.6px);background-size:26px 26px}
+h1,h2,h3,.q,.pick strong,.cookie strong,.card .msg,.res-top .code,.primary{font-family:"Huninn","Noto Sans TC","Microsoft JhengHei",sans-serif;font-weight:400}
+.hero{position:relative;overflow:hidden;border-radius:30px;padding:28px 22px 26px;box-shadow:0 6px 0 #16293d}
+.hero h1{font-size:44px;font-weight:400;letter-spacing:1px}
+.hero .deco{position:absolute;pointer-events:none}
+.hero .tag{display:inline-block;background:rgba(255,255,255,.12);border-radius:999px;padding:3px 12px}
+.pick{gap:16px}
+.pick button{position:relative;border-radius:26px;padding:20px 96px 18px 20px;border:2px solid transparent;box-shadow:0 5px 0 var(--shadow);transition:transform .12s,box-shadow .12s}
+.pick button.love{--shadow:light-dark(#efc2c4,#2a1518)}
+.pick button.mbti{--shadow:light-dark(#bfd5ee,#14263a)}
+.pick button:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--shadow)}
+.pick button:active,.opts button:active,.primary:active,.chips button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--shadow,transparent)}
+.pick strong{font-size:24px}
+.pick .ill{position:absolute;right:14px;top:50%;transform:translateY(-50%) rotate(-8deg)}
+.pick em{display:inline-block;justify-self:start;background:#fff;color:var(--orange);border-radius:999px;padding:4px 14px;margin-top:4px}
+.primary{border-radius:999px;box-shadow:0 5px 0 #9c4c14;--shadow:#9c4c14;transition:transform .12s,box-shadow .12s}
+.ghost{border-radius:999px;border:2px solid var(--line);background:var(--card)}
+.bar{height:14px;border-radius:999px;background:var(--cream);overflow:visible;position:relative;margin:8px 0 22px}
+.bar i{border-radius:999px;background:repeating-linear-gradient(45deg,#e0a45e 0 8px,#d4914a 8px 16px);position:relative}
+.bar i::after{content:"";position:absolute;right:-13px;top:50%;width:26px;height:26px;transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle at 35% 35%,#6b4a3a 2.5px,transparent 3px),radial-gradient(circle at 65% 45%,#6b4a3a 2px,transparent 2.5px),radial-gradient(circle at 45% 70%,#6b4a3a 2.5px,transparent 3px),#e3b77a;box-shadow:0 0 0 2.5px #c8925a}
+.scene{background:#fff;border:2px solid #f3c9a0;border-radius:999px;transform:rotate(-2deg)}
+.q{font-size:23px;line-height:1.5}
+.opts button{border-radius:22px;border:2px solid var(--line);background:var(--card);box-shadow:0 4px 0 var(--line);--shadow:var(--line);align-items:center;transition:transform .12s,box-shadow .12s,background .12s}
+.opts button b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--cream);color:var(--orange);font-size:14px}
+.opts button:hover{border-color:#e0a45e}
+.opts button.on{border-color:#e0a45e;background:var(--cream)}
+.opts button.on b{background:var(--orange);color:#fff}
+.res-top{border-radius:30px;position:relative;overflow:hidden;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.res-top::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.16) 2px,transparent 2.5px);background-size:22px 22px;mask-image:linear-gradient(200deg,#000 0,transparent 55%)}
+.res-top>*{position:relative}
+.res-top h2{font-weight:400;font-size:38px}
+.sec{border-radius:24px;border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.sec.warm{background:var(--cream);border-color:#f3c9a0;box-shadow:0 4px 0 #f3c9a0}
+.two div{border-radius:16px;background:var(--bg)}
+.cookie svg{filter:drop-shadow(0 3px 0 rgba(0,0,0,.12));transform:rotate(-10deg)}
+.card{border-radius:24px;border:2.5px dashed #e0a45e;background:light-dark(#fffdf9,#221c17);position:relative}
+.card::after{content:"♥";position:absolute;right:16px;top:10px;color:#e7a1a8;font-size:22px}
+.chips button{border:2px solid var(--line);background:var(--card)}
+.chips button.on{border-color:#e0a45e;background:var(--cream)}
+.foot{font-size:12px}
+@media(prefers-reduced-motion:reduce){.pick button,.opts button,.primary{transition:none}}
+/* ---------- 人格卡 ---------- */
+.ptype{border-radius:30px;padding:22px 22px 20px;text-align:center;position:relative;overflow:hidden;box-shadow:0 6px 0 var(--sh)}
+.ptype::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(var(--dot) 2px,transparent 2.5px);background-size:22px 22px;opacity:.5}
+.ptype>*{position:relative}
+.ptype .chr{display:block;margin:4px auto 2px;filter:drop-shadow(0 5px 0 rgba(0,0,0,.08));animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px) rotate(-3deg)}}
+.ptype .lbl{font-size:13px;font-weight:700;color:var(--sub)}
+.ptype h2{font-size:34px;margin:4px 0 2px;color:var(--c2)}
+.ptype .nick{display:inline-block;font-weight:700;color:#fff;background:var(--c1);border-radius:999px;padding:3px 14px;font-size:15px;margin:4px 0 10px}
+.ptype .code{font-family:"Huninn","Noto Sans TC",sans-serif;font-size:56px;line-height:1;letter-spacing:4px;color:var(--c2);margin-top:2px}
+.ptype p{color:var(--ink);text-align:left;margin-top:6px}
+.kw{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:4px 0 6px}
+.kw span{font-size:13px;font-weight:700;color:var(--c2);background:var(--card);border-radius:999px;padding:2px 10px}
+.ptype .mix div,.ptype .dims div{color:var(--ink)}
+.ptype .mix span,.ptype .dims span{background:var(--card)}
+.ptype .mix span i,.ptype .dims span i{background:var(--c1)}
+.ptype .dims b{color:var(--c2)}
+.ptype .mix{text-align:left}
+.sub2{display:flex;gap:12px;align-items:center}
+.sub2 .chr{flex:none;animation:none}
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0 4px}
+.gallery div{background:var(--card);border-radius:18px;padding:6px 2px 8px;text-align:center;font-size:12px;font-weight:700;border:2px solid var(--line)}
+.gallery .chr{display:block;margin:0 auto;animation:none}
+@media(prefers-reduced-motion:reduce){.ptype .chr{animation:none}}
+
+
+</style>
+</head>
+<body>
+<main id="app">
+  <section class="hero">
+    <div class="tag">Give me 5 × 心路庇護工場</div>
+    <h1>心路小測驗</h1>
+    <p>兩個測驗，一個幫你把心意說出口，一個帶你走進庇護工場的工作現場。</p>
+  </section>
+</main>
+<script>
+{
+const SHOP_CLASSIC = "https://eshop.syinlu.org.tw/product/detail/cookies/793";
+const SHOP_DIAMOND = "https://eshop.syinlu.org.tw/product/detail/cookies/803";
+const QUIZ_URL = (() => { try { return (/^https?:$/.test(location.protocol) && window.top === window) ? location.origin + location.pathname : ""; } catch (e) { return ""; } })();
+
+/* ---------- 一、節慶與日常傳情測驗 ---------- */
+const L = {
+  A:{n:"電波系",s:"默契派",d:"頻率對上，一個眼神就懂。你們之間有很多別人聽不懂的梗。",c:"蔓越莓杏仁餅乾",m:"酸甜剛好，像你們之間不用說出口的默契。",u:SHOP_CLASSIC,col:"#c84a5f"},
+  B:{n:"重力系",s:"安定派",d:"你不吵不鬧，卻是大家最想靠近的那個人。待在你身邊，就覺得安心。",c:"巧克力核桃餅乾",m:"紮實的核桃配上濃郁可可，就像你給人的安心感。",u:SHOP_CLASSIC,col:"#6b4a3a"},
+  C:{n:"暖陽系",s:"照顧派",d:"你記得每個人的喜好，用日常的小事照顧身邊的人。",c:"經典系列四口味組合",m:"每種口味各一盒，照顧到每個人的喜好，就像你。",u:SHOP_CLASSIC,col:"#e09a2d"},
+  D:{n:"驚喜系",s:"創意派",d:"你最喜歡看對方拆開禮物那一刻的表情，總有意想不到的點子。",c:"香辣起司餅乾",m:"甜餅乾裡的一口鹹辣，正是你最愛的意想不到。",u:SHOP_CLASSIC,col:"#d0582b"},
+  E:{n:"深夜系",s:"傾聽派",d:"朋友睡不著時第一個想到你。你很會聽，也從不急著給答案。",c:"咖啡鑽石餅乾",m:"淡淡的咖啡香，陪你們聊到很晚也不累。",u:SHOP_DIAMOND,col:"#5a4a7a"},
+  F:{n:"儀式系",s:"紀念日派",d:"每個重要的日子你都記得，也想好好過。生活需要一點儀式感。",c:"蔓越莓紅鑽石餅乾",m:"紅色的鑽石，送給每一個值得紀念的日子。",u:SHOP_DIAMOND,col:"#b5304a"},
+  G:{n:"純真系",s:"直球派",d:"喜歡就說，謝謝就講。你的真誠，讓人一聽就懂。",c:"奶油白鑽石餅乾",m:"最單純的奶油香，就像你直球的心意。",u:SHOP_DIAMOND,col:"#c9a227"},
+  H:{n:"酷甜系",s:"外冷內熱派",d:"嘴上不太說，行動卻都在。對你好的人，你都記在心裡。",c:"巧克力黑鑽石餅乾",m:"外表黑黑酷酷，咬下去是甜的。",u:SHOP_DIAMOND,col:"#33302e"},
+  I:{n:"陪跑系",s:"一起努力派",d:"你不只說加油，還會陪著一起拚。對方變好，是你最開心的事。",c:"摩卡可可豆餅乾",m:"可可豆加上咖啡香，陪你們撐過每一個需要努力的夜晚。",u:SHOP_CLASSIC,col:"#7a5236"},
+  J:{n:"慢熟系",s:"越久越甜派",d:"你慢慢熟，但一旦熟了就是一輩子。感情是一點一點累積的。",c:"地瓜鑽石餅乾",m:"地瓜要慢慢烤才會香甜，就像越久越懂彼此。",u:SHOP_DIAMOND,col:"#c4762e"},
+  K:{n:"派對系",s:"分享派",d:"好東西一定要和大家分享。有你在，場子就熱起來。",c:"經典＋鑽石混搭組合",m:"好幾種口味一起開箱，大家一起分著吃最開心。",u:SHOP_DIAMOND,col:"#2f8f7a"},
+  L:{n:"細節系",s:"用心派",d:"你記得每個細節，連包裝和卡片都講究。用心，是你表達愛的方式。",c:"南瓜子杏仁餅乾",m:"一片片南瓜子和杏仁，都是手工細心鋪上的。",u:SHOP_CLASSIC,col:"#5b8c5a"}
+};
+const LQ = [
+  {q:"好朋友今天心情不好，你會？",o:[["不用他開口，你就知道他需要什麼","AE"],["默默陪在旁邊，讓他知道你在","BJ"],["買他最愛的點心送過去","CH"],["拉他出門，找件好玩的事轉移注意","DK"]]},
+  {q:"你最常怎麼說「謝謝」？",o:[["直接說出口，越真誠越好","GA"],["寫一張小卡，每個字都想過","LF"],["不太說，但下次一定幫回來","HB"],["請大家吃東西，一起開心","KC"]]},
+  {q:"收到禮物時，你最在意的是？",o:[["對方有沒有記得我說過的小事","LC"],["拆開那一刻的驚喜","DG"],["是不是只有我們才懂的梗","AD"],["心意比價錢重要，有就很開心","JG"]]},
+  {q:"理想的節日怎麼過？",o:[["照著規劃好的行程，一個儀式都不能少","FL"],["一大群朋友一起熱鬧","KD"],["和重要的人安靜吃頓飯","BJ"],["不一定要過節，平常日子更重要","CH"]]},
+  {q:"深夜，朋友傳訊息說睡不著。你會？",o:[["秒回，陪他聊到睡著為止","EI"],["傳一句「我在」，讓他安心","BE"],["傳一支好笑的影片給他","DK"],["明天早上帶早餐給他","CH"]]},
+  {q:"朋友在準備大考或比賽，你會？",o:[["陪他一起讀、一起熬","IE"],["幫他整理好重點和時程","LI"],["考前給他一句直白的加油","GI"],["考完約他去吃好吃的","KF"]]},
+  {q:"和重要的人吵架後，你通常？",o:[["先冷靜，但已經在想怎麼和好","BL"],["嘴硬，但會用行動示好","HJ"],["直接說「對不起，我們談談」","GA"],["等一個特別的時機，好好道歉","FD"]]},
+  {q:"你覺得最好的關係是？",o:[["頻率對上，一個眼神就懂","AG"],["越久越甜，慢慢累積","JB"],["一起變成更好的人","IF"],["每天都有一點點小驚喜","DK"]]}
+];
+const OCC = ["聖誕節","情人節","母親節・父親節","謝師・畢業","平常日子就想說謝謝"];
+const WHO = ["另一半","好朋友","家人","老師或同事","自己"];
+
+/* ---------- 二、庇護 × MBTI 情境測驗 ---------- */
+const MQ = [
+  {s:"烘焙工場",d:"EI",q:"新夥伴第一天到烘焙工場，你會？",o:[["主動過去自我介紹，帶他認識大家","E"],["先觀察他，等他需要時再幫忙","I"]]},
+  {s:"午休時間",d:"EI",q:"午休時間的工場，你比較像？",o:[["和大家聊天，聊完更有精神","E"],["找個安靜角落，自己充電","I"]]},
+  {s:"參訪日",d:"EI",q:"有客人來參訪工場，你會？",o:[["自告奮勇當導覽","E"],["在幕後把展示的商品準備好","I"]]},
+  {s:"禮盒包裝",d:"SN",q:"學一套新的包裝流程，你希望？",o:[["有人一步一步示範給我看","S"],["先知道流程的目的，我自己想怎麼做","N"]]},
+  {s:"禮盒包裝",d:"SN",q:"看到一位夥伴折盒子很慢，你第一個想到？",o:[["他是卡在哪一個步驟？","S"],["能不能換個工具，讓大家都更順？","N"]]},
+  {s:"門市",d:"SN",q:"向客人介紹一盒手工餅乾，你會強調？",o:[["新鮮雞蛋、紐西蘭奶油，用料實在","S"],["這盒餅乾背後的故事與意義","N"]]},
+  {s:"洗衣工場",d:"TF",q:"一位夥伴貼標籤的速度變慢，後面的整燙流程塞住了，偏偏今天有客人的急件。你會先？",o:[["盤點瓶頸、調整分工，確保急件準時完成","T"],["先關心夥伴是不是緊張或卡住了","F"]]},
+  {s:"出貨前",d:"TF",q:"一位夥伴包錯了一整箱，你會？",o:[["先找出錯在哪裡，避免下次再發生","T"],["先告訴他沒關係，大家一起重包","F"]]},
+  {s:"下班前",d:"TF",q:"評估今天做得好不好，你看的是？",o:[["產量和品質有沒有達標","T"],["大家今天是不是有成就感","F"]]},
+  {s:"中秋旺季",d:"JP",q:"中秋前一週訂單爆量，你會？",o:[["先排好每天的產能表，照表執行","J"],["看當天狀況，哪裡缺人就去哪裡","P"]]},
+  {s:"機動工作隊",d:"JP",q:"清潔工作隊臨時接到新案場，你的反應是？",o:[["想先知道完整的安排才安心","J"],["沒問題，到現場再看怎麼做","P"]]},
+  {s:"工作檯",d:"JP",q:"你的工作檯通常是？",o:[["工具固定位置，用完歸位","J"],["看起來有點亂，但我知道東西在哪","P"]]}
+];
+const LET = {
+  E:"從和人互動中得到能量，壓力大時會想找人聊聊",I:"從獨處中充電，壓力大時需要安靜整理思緒",
+  S:"重視具體的事實與步驟，喜歡清楚、做得到的方法",N:"重視意義與可能性，喜歡想更好的做法",
+  T:"做決定先看邏輯與效率",F:"做決定先看人的感受與關係",
+  J:"喜歡事先規劃，照計畫完成讓你安心",P:"喜歡保持彈性，隨情況調整讓你自在"
+};
+const TEMP = {
+  SJ:{t:"守護者｜穩穩前進",good:"建立步驟與秩序，守住品質",tight:"計畫被突然打亂時，容易一下子緊繃",
+      hard:"對習慣照著規矩把事情做好的人來說，按部就班很自然。但在庇護工場裡，有些夥伴面對繁複的順序或突如其來的變化，很容易因為緊張、分心或焦慮而停在原地。要學會穩穩完成一件工作，往往得把一個動作拆成好幾個小步驟，花上比一般人多好幾倍的時間反覆練習。",
+      care:"心路的就服員會在旁邊陪伴，一起設計輔助工具、把節奏放慢，陪夥伴從一開始的害怕出錯，慢慢走到能自己掌握步驟、建立自信。那份看似平穩的熟練，其實是一步一步拼出來的。",
+      c:"巧克力核桃餅乾",u:SHOP_CLASSIC},
+  SP:{t:"行動者｜現場應變",good:"臨場判斷、捲起袖子就動手解決",tight:"一成不變、規定太多的工作，容易讓你分心",
+      hard:"對你來說，換個位置、臨時接急件都不是問題。但對部分夥伴而言，環境突然改變、陌生人走進工場、流程臨時調整，都可能帶來很大的壓力；一般人幾分鐘就能適應的變化，他們需要更多時間準備。",
+      care:"輔導員會事先預告當天的變化，用圖卡說明接下來的安排，讓夥伴知道會發生什麼；遇到突發狀況，也會先陪他穩住，再一起處理。",
+      c:"地瓜鑽石餅乾",u:SHOP_DIAMOND},
+  NF:{t:"理想者｜溫暖陪伴",good:"察覺別人的情緒，鼓勵人、讓團隊安心",tight:"截止時間逼近時，容易把壓力往自己身上攬而內耗",
+      hard:"你很懂「被肯定」有多重要。在工場裡，有些夥伴做錯一次，就會很怕再出錯；比起技術，缺乏信心往往才是最難跨過的那一關。",
+      care:"就服員會把大目標切成一個個做得到的小目標，每完成一步就具體地說出「這裡做得很好」。自信不是一次給的，是一點一點累積起來的。",
+      c:"蔓越莓杏仁餅乾",u:SHOP_CLASSIC},
+  NT:{t:"策略者｜系統設計",good:"看見流程卡在哪裡，設計出更好的方法",tight:"別人跟不上你的思路時，容易急躁",
+      hard:"一般人看一次說明就懂的步驟，對部分夥伴而言，需要轉成看得見、摸得到的方式才能掌握，例如用顏色區分、用數量盤計數。",
+      care:"心路會調整工作的設計：防呆的治具、顏色標示、固定的擺放位置，讓工作去適合人，而不是要人硬去適應工作。這正是你擅長的思考方式。",
+      c:"摩卡可可豆餅乾",u:SHOP_CLASSIC}
+};
+
+const app = document.getElementById('app');
+let mode = "", i = 0, ans = [], occ = "", who = "";
+
+const foot = '<div class="foot">由 Give me 5 團隊製作｜示意版，內容將經心路基金會確認</div>';
+const cookieSvg = c => `<svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#e3b77a"/><circle cx="32" cy="32" r="28" fill="none" stroke="#c8925a" stroke-width="3"/><circle cx="22" cy="24" r="4" fill="${c}"/><circle cx="40" cy="20" r="3.5" fill="${c}"/><circle cx="36" cy="38" r="4.5" fill="${c}"/><circle cx="20" cy="40" r="3" fill="${c}"/><circle cx="45" cy="33" r="2.5" fill="${c}"/></svg>`;
+
+/* ---------- 餅乾小角色 ---------- */
+const ACC = {
+  antenna:`<path d="M50 16 L50 4" stroke="#6b4a3a" stroke-width="2.5" stroke-linecap="round"/><path d="M44 6 l4 -3 l2 4 l4 -3 l2 4" fill="none" stroke="#f2b84b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(-2 -2)"/><circle cx="50" cy="4" r="3.5" fill="#f2b84b"/>`,
+  scarf:`<path d="M24 76 q26 12 52 0 l0 8 q-26 12 -52 0z" fill="#7a5a48"/><rect x="62" y="80" width="8" height="14" rx="3" fill="#7a5a48"/>`,
+  sun:`<g stroke="#f2b84b" stroke-width="4" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map(a=>`<line x1="50" y1="2" x2="50" y2="8" transform="rotate(${a} 50 50)"/>`).join('')}</g>`,
+  bow:`<path d="M50 14 l-14 -8 v16z M50 14 l14 -8 v16z" fill="#e8607a"/><circle cx="50" cy="14" r="4" fill="#c84a5f"/>`,
+  moon:`<path d="M30 14 q-10 -10 4 -16 q-14 8 -4 16z" fill="#f2d16b" transform="translate(-6 10)"/><path d="M58 18 q14 -16 30 -4 q-6 6 -14 6z" fill="#5a4a7a"/><circle cx="90" cy="14" r="4" fill="#fff"/>`,
+  crown:`<path d="M34 18 l4 -14 l8 8 l4 -10 l4 10 l8 -8 l4 14z" fill="#f2c14e" stroke="#d49b1f" stroke-width="2" stroke-linejoin="round"/>`,
+  sparkle:`<path d="M84 18 l2.5 7 l7 2.5 l-7 2.5 l-2.5 7 l-2.5 -7 l-7 -2.5 l7 -2.5z" fill="#f2b84b"/><path d="M16 28 l1.6 4.4 l4.4 1.6 l-4.4 1.6 l-1.6 4.4 l-1.6 -4.4 l-4.4 -1.6 l4.4 -1.6z" fill="#f6a5b4"/>`,
+  shades:`<rect x="28" y="40" width="18" height="11" rx="4" fill="#222"/><rect x="54" y="40" width="18" height="11" rx="4" fill="#222"/><line x1="46" y1="44" x2="54" y2="44" stroke="#222" stroke-width="3"/>`,
+  headband:`<path d="M20 34 q30 -18 60 0" fill="none" stroke="#e8607a" stroke-width="7" stroke-linecap="round"/><path d="M80 34 l10 -4 M80 34 l9 6" stroke="#e8607a" stroke-width="4" stroke-linecap="round"/>`,
+  sprout:`<path d="M50 16 v-8" stroke="#5b8c5a" stroke-width="3" stroke-linecap="round"/><ellipse cx="44" cy="8" rx="6" ry="3.5" fill="#7cb36b" transform="rotate(-25 44 8)"/><ellipse cx="56" cy="8" rx="6" ry="3.5" fill="#7cb36b" transform="rotate(25 56 8)"/>`,
+  party:`<path d="M42 18 l8 -18 l8 18z" fill="#4fb3a0"/><circle cx="50" cy="0" r="3.5" fill="#f2b84b"/><circle cx="47" cy="12" r="1.8" fill="#fff"/><circle cx="53" cy="7" r="1.8" fill="#fff"/>`,
+  glasses:`<circle cx="37" cy="46" r="9" fill="none" stroke="#3a3a3a" stroke-width="2.8"/><circle cx="63" cy="46" r="9" fill="none" stroke="#3a3a3a" stroke-width="2.8"/><line x1="46" y1="46" x2="54" y2="46" stroke="#3a3a3a" stroke-width="2.8"/>`,
+  chef:`<path d="M30 22 c-10 0 -12 -14 -2 -16 c2 -8 14 -8 16 -2 c4 -6 16 -4 16 4 c10 0 10 14 0 14z" fill="#fff" stroke="#c9d3de" stroke-width="2"/><rect x="32" y="18" width="36" height="8" rx="3" fill="#fff" stroke="#c9d3de" stroke-width="2"/>`,
+  bandana:`<path d="M20 32 q30 -22 60 0 l-4 6 q-26 -14 -52 0z" fill="#e4ae3a"/><path d="M78 32 l12 2 l-8 8z" fill="#e4ae3a"/><circle cx="40" cy="26" r="1.8" fill="#fff"/><circle cx="56" cy="24" r="1.8" fill="#fff"/>`,
+  flower:`<g transform="translate(76 18)">${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-6" rx="4" ry="6" fill="#f6a5b4" transform="rotate(${a})"/>`).join('')}<circle r="3.5" fill="#f2c14e"/></g>`,
+  bulb:`<path d="M50 2 a9 9 0 0 1 6 15 v4 h-12 v-4 a9 9 0 0 1 6 -15z" fill="#f2d16b" stroke="#d49b1f" stroke-width="1.5"/><rect x="45" y="20" width="10" height="3" rx="1.5" fill="#9aa5b1"/>`
+};
+const EYES = {
+  dot:`<circle cx="38" cy="47" r="3.6" fill="#3b2a20"/><circle cx="62" cy="47" r="3.6" fill="#3b2a20"/><circle cx="39.2" cy="45.8" r="1.2" fill="#fff"/><circle cx="63.2" cy="45.8" r="1.2" fill="#fff"/>`,
+  happy:`<path d="M33 48 q5 -6 10 0 M57 48 q5 -6 10 0" fill="none" stroke="#3b2a20" stroke-width="3" stroke-linecap="round"/>`,
+  sleepy:`<path d="M33 46 q5 5 10 0 M57 46 q5 5 10 0" fill="none" stroke="#3b2a20" stroke-width="3" stroke-linecap="round"/>`,
+  wink:`<circle cx="38" cy="47" r="3.6" fill="#3b2a20"/><path d="M57 48 q5 -6 10 0" fill="none" stroke="#3b2a20" stroke-width="3" stroke-linecap="round"/>`,
+  star:`<path d="M38 41 l1.8 4.2 l4.4 .4 l-3.3 2.9 l1 4.3 l-3.9 -2.3 l-3.9 2.3 l1 -4.3 l-3.3 -2.9 l4.4 -.4z M62 41 l1.8 4.2 l4.4 .4 l-3.3 2.9 l1 4.3 l-3.9 -2.3 l-3.9 2.3 l1 -4.3 l-3.3 -2.9 l4.4 -.4z" fill="#3b2a20"/>`,
+  none:``
+};
+const MOUTH = {
+  smile:`<path d="M43 58 q7 7 14 0" fill="none" stroke="#3b2a20" stroke-width="3" stroke-linecap="round"/>`,
+  open:`<path d="M42 57 q8 12 16 0z" fill="#8c3448"/>`,
+  cat:`<path d="M42 58 q4 4 8 0 q4 4 8 0" fill="none" stroke="#3b2a20" stroke-width="2.6" stroke-linecap="round"/>`,
+  small:`<path d="M46 59 q4 3 8 0" fill="none" stroke="#3b2a20" stroke-width="2.6" stroke-linecap="round"/>`,
+  flat:`<path d="M45 59 h10" stroke="#3b2a20" stroke-width="2.8" stroke-linecap="round"/>`
+};
+const charSvg = (o, size=120) => `<svg class="chr" width="${size}" height="${size}" viewBox="-4 -8 108 112" aria-hidden="true">
+  ${o.acc==='sun'?ACC.sun:''}
+  <circle cx="50" cy="54" r="38" fill="${o.dough||'#e6b77c'}" stroke="#c8925a" stroke-width="3.5"/>
+  <circle cx="26" cy="38" r="4" fill="${o.chip}"/><circle cx="72" cy="32" r="3.4" fill="${o.chip}"/><circle cx="76" cy="70" r="4.2" fill="${o.chip}"/><circle cx="28" cy="72" r="3.6" fill="${o.chip}"/><circle cx="52" cy="80" r="3" fill="${o.chip}"/>
+  <ellipse cx="30" cy="58" rx="6" ry="3.6" fill="#f29a9a" opacity=".55"/><ellipse cx="70" cy="58" rx="6" ry="3.6" fill="#f29a9a" opacity=".55"/>
+  ${EYES[o.eye||'dot']}${MOUTH[o.mouth||'smile']}
+  ${o.acc&&o.acc!=='sun'?ACC[o.acc]:''}
+</svg>`;
+const LC = {A:{acc:'antenna',eye:'dot',mouth:'open'},B:{acc:'scarf',eye:'happy',mouth:'small'},C:{acc:'sun',eye:'happy',mouth:'open'},D:{acc:'bow',eye:'wink',mouth:'open'},E:{acc:'moon',eye:'sleepy',mouth:'small'},F:{acc:'crown',eye:'dot',mouth:'smile'},G:{acc:'sparkle',eye:'star',mouth:'open'},H:{acc:'shades',eye:'none',mouth:'flat'},I:{acc:'headband',eye:'happy',mouth:'open'},J:{acc:'sprout',eye:'sleepy',mouth:'cat'},K:{acc:'party',eye:'happy',mouth:'open'},L:{acc:'glasses',eye:'dot',mouth:'small'}};
+const KW = {A:["默契","秒懂","專屬梗"],B:["安心","可靠","陪伴"],C:["照顧","貼心","溫暖"],D:["驚喜","創意","好玩"],E:["傾聽","深夜","懂你"],F:["儀式感","紀念日","用心安排"],G:["直球","真誠","不繞路"],H:["外冷內熱","用行動","嘴硬心軟"],I:["一起拚","加油","陪跑"],J:["慢熟","長久","越久越甜"],K:["分享","熱鬧","大家一起"],L:["細節","手寫卡","講究"]};
+const TC = {SJ:{col:"#4298b4",acc:'chef',eye:'dot',mouth:'smile'},SP:{col:"#d99a1e",acc:'bandana',eye:'wink',mouth:'open'},NF:{col:"#33a474",acc:'flower',eye:'happy',mouth:'smile'},NT:{col:"#88619a",acc:'bulb',eye:'dot',mouth:'cat'}};
+const tint = (c, p) => `color-mix(in srgb, ${c} ${p}%, var(--card))`;
+const deep = c => `color-mix(in srgb, ${c} 78%, #1a1a1a)`;
+const madeBy = '<p class="note">由心路幸福+工場的庇護工作者手工製作：新鮮雞蛋、紐西蘭奶油，蛋奶素。品項依心路購物網實際供貨為準。</p>';
+const reflect = `<section class="sec">
+    <h3>最後一題：現在的你，會怎麼形容買庇護商品？</h3>
+    <div class="opts" id="ref">${["覺得他們很辛苦，想幫忙","想做公益、做善事","認同他們的工作和商品品質","還沒想過"].map((x,k)=>`<button data-k="${k}"><b>${'ABCD'[k]}</b><span>${x}</span></button>`).join('')}</div>
+    <div id="thx"></div>
+  </section>`;
+
+function home(){
+  mode = "";
+  app.innerHTML = `
+  <section class="hero">
+    <svg class="deco" style="right:-18px;top:-14px" width="110" height="110" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#e3b77a" opacity=".9"/><circle cx="32" cy="32" r="28" fill="none" stroke="#c8925a" stroke-width="3"/><circle cx="22" cy="24" r="4" fill="#6b4a3a"/><circle cx="40" cy="20" r="3.5" fill="#6b4a3a"/><circle cx="36" cy="38" r="4.5" fill="#6b4a3a"/><circle cx="20" cy="40" r="3" fill="#6b4a3a"/><circle cx="45" cy="33" r="2.5" fill="#6b4a3a"/></svg>
+    <svg class="deco" style="right:78px;top:18px" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0l2.6 7.4L20 10l-7.4 2.6L10 20l-2.6-7.4L0 10l7.4-2.6z" fill="#f6d9bd"/></svg>
+    <svg class="deco" style="right:30px;top:100px" width="12" height="12" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0l2.6 7.4L20 10l-7.4 2.6L10 20l-2.6-7.4L0 10l7.4-2.6z" fill="#d4e7fa"/></svg>
+    <div class="tag">Give me 5 × 心路庇護工場</div>
+    <h1>心路小測驗</h1>
+    <p>兩個測驗，一個幫你把心意說出口，一個帶你走進庇護工場的工作現場。</p>
+    <div class="dots" aria-hidden="true">
+      <span style="width:44px;height:44px;background:#2f6aa3;font-size:14px">同情</span><span style="color:#9fb3c8">→</span>
+      <span style="width:52px;height:52px;background:#5b9bd8;font-size:15px">理解</span><span style="color:#9fb3c8">→</span>
+      <span style="width:62px;height:62px;background:#d4e7fa;color:#1f3b57;font-size:16px;box-shadow:0 0 0 6px rgba(212,231,250,.18)">認同</span>
+    </div>
+  </section>
+  <div class="pick">
+    <button class="love" id="goLove"><svg class="ill" width="72" height="72" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 56C14 44 4 34 4 22 4 13 11 7 19 7c6 0 10 3 13 8 3-5 7-8 13-8 8 0 15 6 15 15 0 12-10 22-28 34z" fill="#e8b27a" stroke="#c8925a" stroke-width="3"/><path d="M18 20c3-4 8-4 10 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/><circle cx="24" cy="30" r="3" fill="#c84a5f"/><circle cx="38" cy="26" r="3" fill="#c84a5f"/><circle cx="34" cy="40" r="3" fill="#c84a5f"/><circle cx="44" cy="34" r="2.4" fill="#c84a5f"/></svg><small>測驗一｜節慶與日常傳情</small><strong>你是哪一種傳情系？</strong><span>8 題，從 12 種傳情人格找到你的主導系與次要系，配一款心路手工餅乾，做成一張傳情卡。</span><em>開始測驗 →</em></button>
+    <button class="mbti" id="goMbti"><svg class="ill" width="72" height="72" viewBox="0 0 64 64" aria-hidden="true"><path d="M16 26c-6 0-10-5-10-10S11 6 17 7c2-4 7-6 11-4 4-4 12-3 14 2 6-1 12 4 11 10 0 6-5 11-11 11z" fill="#fff" stroke="#9fb3c8" stroke-width="3"/><rect x="16" y="24" width="32" height="8" rx="3" fill="#fff" stroke="#9fb3c8" stroke-width="3"/><circle cx="32" cy="46" r="15" fill="#e3b77a" stroke="#c8925a" stroke-width="3"/><circle cx="26" cy="42" r="2.6" fill="#6b4a3a"/><circle cx="37" cy="44" r="2.6" fill="#6b4a3a"/><circle cx="31" cy="52" r="2.6" fill="#6b4a3a"/></svg><small>測驗二｜庇護 × MBTI 情境測驗</small><strong>走進庇護工場，你會怎麼做？</strong><span>12 題庇護工場的真實情境，測出你的四字母類型，也看見工作現場的難處與陪伴。</span><em>開始測驗 →</em></button>
+  </div>
+  <p class="note">測驗二以 MBTI 的四個向度為概念設計，不是正式的 MBTI 評量。</p>
+  ${foot}`;
+  document.getElementById('goLove').onclick = loveIntro;
+  document.getElementById('goMbti').onclick = () => { mode = "m"; i = 0; ans = []; mQuestion(); };
+}
+
+function loveIntro(){
+  mode = "l"; occ = ""; who = "";
+  app.innerHTML = `
+  <div class="qhead"><span>傳情測驗｜開始前</span><button class="ghost" id="home" style="min-height:36px;padding:4px 12px">回首頁</button></div>
+  <p class="q" style="margin:16px 0 0">12 種傳情系，你是哪一個？</p>
+  <div class="gallery">${Object.keys(L).map(k=>`<div>${charSvg({...LC[k],chip:L[k].col},64)}${L[k].n}</div>`).join('')}</div>
+  <p class="q" style="margin-top:22px">這次想在什麼時候傳情？</p>
+  <div class="chips" id="occ">${OCC.map(x=>`<button>${x}</button>`).join('')}</div>
+  <p class="q" style="margin-top:22px">想把心意送給誰？</p>
+  <div class="chips" id="who">${WHO.map(x=>`<button>${x}</button>`).join('')}</div>
+  <div style="margin-top:24px"><button class="primary" id="go">開始 8 題測驗</button></div>
+  <p class="note">不選也可以，結果會做成一張可以分享的傳情卡。</p>
+  ${foot}`;
+  const chip = (id, set) => app.querySelectorAll(`#${id} button`).forEach(b => b.onclick = () => {
+    app.querySelectorAll(`#${id} button`).forEach(x=>x.classList.remove('on')); b.classList.add('on'); set(b.textContent);
+  });
+  chip('occ', v => occ = v); chip('who', v => who = v);
+  document.getElementById('home').onclick = home;
+  document.getElementById('go').onclick = () => { i = 0; ans = []; lQuestion(); };
+}
+
+function ask(list, label, onPick, onDone, redraw){
+  const q = list[i];
+  app.innerHTML = `
+  <div class="qhead"><span>第 ${i+1} / ${list.length} 題</span><span>${label}</span></div>
+  <div class="bar"><i style="width:${(i/list.length)*100}%"></i></div>
+  ${q.s?`<span class="scene">${q.s}</span>`:''}
+  <p class="q">${q.q}</p>
+  <div class="opts">${q.o.map((o,k)=>`<button data-k="${k}"><b>${'ABCD'[k]}</b><span>${o[0]}</span></button>`).join('')}</div>
+  <button class="ghost back" id="back">${i>0?'上一題':'回首頁'}</button>
+  ${foot}`;
+  app.querySelectorAll('.opts button').forEach(b => b.onclick = () => {
+    b.classList.add('on'); ans[i] = q.o[+b.dataset.k][1];
+    setTimeout(() => { i++; i < list.length ? redraw() : onDone(); }, 180);
+  });
+  document.getElementById('back').onclick = () => { if (i>0){ i--; ans.length = i; redraw(); } else home(); };
+  window.scrollTo(0,0);
+}
+const lQuestion = () => ask(LQ, "傳情測驗", null, loveResult, lQuestion);
+const mQuestion = () => ask(MQ, "庇護 × MBTI", null, mbtiResult, mQuestion);
+
+function bindEnd(shareText){
+  app.querySelectorAll('#ref button').forEach(b => b.onclick = () => {
+    app.querySelectorAll('#ref button').forEach(x=>x.classList.remove('on')); b.classList.add('on');
+    document.getElementById('thx').innerHTML = `<p class="thanks">${+b.dataset.k===2?'謝謝你！這正是我們想傳達的：因為認同而支持。':'謝謝你的回答，希望這個測驗讓你更認識做商品的人。'}</p>`;
+  });
+  document.getElementById('again').onclick = home;
+  document.getElementById('copy').onclick = async e => {
+    try { await navigator.clipboard.writeText(shareText); e.target.textContent = '已複製，貼給朋友吧'; }
+    catch(err){
+      const ta = document.createElement('textarea'); ta.value = shareText; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      let ok = false; try { ok = document.execCommand('copy'); } catch(_){}
+      ta.remove(); e.target.textContent = ok ? '已複製，貼給朋友吧' : '無法複製，請截圖分享';
+    }
+  };
+  window.scrollTo(0,0);
+}
+
+function loveResult(){
+  const sc = {}; Object.keys(L).forEach(k => sc[k] = 0);
+  ans.forEach(a => { sc[a[0]] += 2; sc[a[1]] += 1; });
+  const order = Object.keys(sc).sort((a,b) => sc[b]-sc[a] || a.localeCompare(b));
+  const tot = Object.values(sc).reduce((x,y)=>x+y,0);
+  const t = L[order[0]], t2 = L[order[1]];
+  const to = who && who !== "自己" ? `給${who}` : (who === "自己" ? "給辛苦的自己" : "給你");
+  const share = `${occ?`【${occ}】`:''}我在「心路小測驗」測出「${t.n}｜${t.s}」，想${to.replace('給','送給')}一盒${t.c}：${t.m} 你也來測測看你是哪一種傳情系！\n\n${QUIZ_URL?`👉 來測：${QUIZ_URL}\n`:""}🍪 這款餅乾：${t.u}`;
+  app.innerHTML = `
+  <section class="ptype" style="--c1:${t.col};--c2:${deep(t.col)};--sh:${tint(t.col,35)};--dot:${tint(t.col,40)};background:${tint(t.col,18)}">
+    <div class="lbl">${occ?occ+'｜':''}你的主導傳情系</div>
+    ${charSvg({...LC[order[0]],chip:t.col},140)}
+    <h2>${t.n}</h2>
+    <div class="nick">${t.s}</div>
+    <div class="kw">${KW[order[0]].map(x=>`<span>#${x}</span>`).join('')}</div>
+    <p>${t.d}</p>
+    <div class="mix">${order.slice(0,3).map(k=>`<div><b>${L[k].n}</b><span><i style="width:${Math.round(sc[k]/tot*100*3)}%"></i></span><b>${Math.round(sc[k]/tot*100)}%</b></div>`).join('')}</div>
+  </section>
+  <section class="sec">
+    <div class="sub2">${charSvg({...LC[order[1]],chip:t2.col},72)}<div><h3>次要系：${t2.n}｜${t2.s}</h3><p>${t2.d}</p></div></div>
+  </section>
+  <section class="sec warm">
+    <h3>你的傳情餅乾</h3>
+    <div class="cookie">${cookieSvg(t.col)}<div><strong>${t.c}</strong><span style="color:var(--sub)">${t.m}</span></div></div>
+    ${madeBy}
+  </section>
+  <section class="card" aria-label="傳情卡">
+    <div class="to">${occ||'傳情卡'}｜${to}</div>
+    <div class="msg">很多話不好意思說出口，所以送你一盒${t.c}。${t.m}</div>
+    <div class="from">來自一位${t.n}的朋友｜這盒餅乾由心路庇護工作者手工製作，謝謝你，也謝謝他們。</div>
+  </section>
+  <div class="row">
+    <a class="primary" href="${t.u}" target="_blank" rel="noopener">到心路購物網看看</a>
+  </div>
+  <div class="row">
+    <button class="ghost" id="copy">複製傳情卡分享</button>
+    <button class="ghost" id="again">回首頁</button>
+  </div>
+  ${reflect}
+  ${foot}`;
+  bindEnd(share);
+}
+
+function mbtiResult(){
+  const cnt = {E:0,I:0,S:0,N:0,T:0,F:0,J:0,P:0};
+  ans.forEach(a => cnt[a]++);
+  const code = ["EI","SN","TF","JP"].map(p => cnt[p[0]] >= cnt[p[1]] ? p[0] : p[1]).join('');
+  const key = code[1] === "S" ? "S" + code[3] : "N" + code[2];
+  const tp = TEMP[key];
+  const share = `我在「心路小測驗」的庇護 × MBTI 情境測驗測出 ${code}｜${tp.t}。原來在庇護工場裡，${tp.good}的人也能幫上大忙。你也來測測看！\n\n${QUIZ_URL?`👉 來測：${QUIZ_URL}\n`:""}🍪 心路手工餅乾：${tp.u}`;
+  app.innerHTML = `
+  <section class="ptype" style="--c1:${TC[key].col};--c2:${deep(TC[key].col)};--sh:${tint(TC[key].col,35)};--dot:${tint(TC[key].col,40)};background:${tint(TC[key].col,18)}">
+    <div class="lbl">你在庇護工場的類型</div>
+    ${charSvg({...TC[key],chip:'#6b4a3a'},140)}
+    <div class="code">${code}</div>
+    <div class="nick" style="margin-top:8px">${tp.t}</div>
+    <div class="dims">${["EI","SN","TF","JP"].map(p=>{const a=cnt[p[0]],b=cnt[p[1]],w=a/(a+b)*100;return `<div><b>${p[0]}</b><span><i style="${a>=b?`left:0;width:${w}%`:`right:0;width:${100-w}%`}"></i></span><b>${p[1]}</b></div>`}).join('')}</div>
+  </section>
+  <section class="sec">
+    <h3 style="color:${deep(TC[key].col)}">${code} 的思考習慣</h3>
+    <div class="lines">
+      <div><b>面對壓力</b>${LET[code[0]]}。</div>
+      <div><b>人際互動</b>${LET[code[2]]}。</div>
+      <div><b>推進任務</b>${LET[code[1]]}；${LET[code[3]]}。</div>
+    </div>
+  </section>
+  <section class="sec">
+    <h3>在這個情境裡</h3>
+    <div class="two"><div><b>擅長</b>${tp.good}</div><div><b>容易緊繃</b>${tp.tight}</div></div>
+  </section>
+  <section class="sec">
+    <h3>工作現場的真實難處</h3>
+    <p>${tp.hard}</p>
+  </section>
+  <section class="sec">
+    <h3>心路的陪伴視角</h3>
+    <p>${tp.care}</p>
+  </section>
+  <section class="sec warm">
+    <h3>今天，換你支持他們</h3>
+    <div class="cookie">${cookieSvg('#6b4a3a')}<div><strong>${tp.c}</strong><span style="color:var(--sub)">你剛才看見的那份用心，就在每一片手工餅乾裡。</span></div></div>
+    ${madeBy}
+  </section>
+  <div class="row"><a class="primary" href="${tp.u}" target="_blank" rel="noopener">到心路購物網看看</a></div>
+  <div class="row">
+    <button class="ghost" id="copy">複製結果分享</button>
+    <button class="ghost" id="again">回首頁</button>
+  </div>
+  ${reflect}
+  <p class="note">本測驗以 MBTI 的四個向度為概念設計，不是正式的 MBTI 評量；工作現場的描述將經心路確認。</p>
+  ${foot}`;
+  bindEnd(share);
+}
+
+home();
+}
+</script>
+</body>
+</html>
